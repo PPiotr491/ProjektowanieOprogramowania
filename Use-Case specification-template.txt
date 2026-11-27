@@ -1,0 +1,27 @@
+Use-case specification template
+
+1. Introduction
+
+2. Preconditions
+
+3. Postconditions
+
+4. Basic flow
+
+1.
+2.
+3.
+4.
+…
+7.
+
+
+5. Alternative flows
+
+  5.1. Alternative flow A
+
+  5.2. Alternative flow B
+
+  5.3. …
+
+Opis streszczający zawiera punkty 1 i 4

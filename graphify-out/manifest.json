@@ -1,0 +1,62 @@
+{
+  "Use-Case specification-template.txt": {
+    "mtime": 1795800283.78415,
+    "seen": 1795800989.844485,
+    "ast_hash": "0c1dd27d6af5a48efbc9e6df72819340",
+    "semantic_hash": "0c1dd27d6af5a48efbc9e6df72819340"
+  },
+  "graphify-out/converted/E1_Piotr-Piotrowski_Jakub-Bogacz_Karol-Kosmala_a8d42311.md": {
+    "mtime": 1795800498.9194026,
+    "seen": 1795800989.844485,
+    "ast_hash": "adc6e8dc40ef3d592c517e5e9abe0720",
+    "semantic_hash": "adc6e8dc40ef3d592c517e5e9abe0720"
+  },
+  "A Reusability-Oriented Use-Case Model.pdf": {
+    "mtime": 1795800306.1468723,
+    "seen": 1795800989.844485,
+    "ast_hash": "85ce0fcc6565e97c4c9995a659d8f94e",
+    "semantic_hash": "85ce0fcc6565e97c4c9995a659d8f94e"
+  },
+  "wyk1.pdf": {
+    "mtime": 1603760616.0,
+    "seen": 1795800989.844485,
+    "ast_hash": "862dd3ec27e9fd56e58ee26ed0520058",
+    "semantic_hash": "862dd3ec27e9fd56e58ee26ed0520058"
+  },
+  "wyk2.pdf": {
+    "mtime": 1603760616.0,
+    "seen": 1795800989.844485,
+    "ast_hash": "c9da1b3852d1a849f71cb9dfbb84e407",
+    "semantic_hash": "c9da1b3852d1a849f71cb9dfbb84e407"
+  },
+  "wyk3.pdf": {
+    "mtime": 1603760616.0,
+    "seen": 1795800989.844485,
+    "ast_hash": "8b10ef10db93578229eb817741fcdb2c",
+    "semantic_hash": "8b10ef10db93578229eb817741fcdb2c"
+  },
+  "wyk4.pdf": {
+    "mtime": 1603760616.0,
+    "seen": 1795800989.844485,
+    "ast_hash": "77df93d7e8224024758a74891504821e",
+    "semantic_hash": "77df93d7e8224024758a74891504821e"
+  },
+  "wyk5.pdf": {
+    "mtime": 1603760616.0,
+    "seen": 1795800989.844485,
+    "ast_hash": "68d3d81f9cf518f360157bfe600909c1",
+    "semantic_hash": "68d3d81f9cf518f360157bfe600909c1"
+  },
+  "wyk6.pdf": {
+    "mtime": 1603760616.0,
+    "seen": 1795800989.844485,
+    "ast_hash": "155c0d5cca845ca8cd114d80def1b1b5",
+    "semantic_hash": "155c0d5cca845ca8cd114d80def1b1b5"
+  },
+  "wyk9.pdf": {
+    "mtime": 1603760616.0,
+    "seen": 1795800989.844485,
+    "ast_hash": "43b313e9321e59e400f928681a111f5d",
+    "semantic_hash": "43b313e9321e59e400f928681a111f5d"
+  }
+}
