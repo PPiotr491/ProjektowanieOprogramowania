@@ -1,0 +1,63 @@
+@startuml act_pu12b
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+  TitleFontSize 13
+}
+
+|Pracownik|
+(A)
+if (Egzemplarz nadaje się\ndo wypożyczania?) then ([tak])
+  :7. Podaje ocenę
+  stanu fizycznego;
+else ([nie])
+  :F1. Podaje ocenę
+  i opisuje braki (R6);
+endif
+|System|
+if (Są nieuregulowane\nnależności?) then ([tak])
+  :G1. Prezentuje
+  należności z sumą;
+  |Pracownik|
+  if (Klient reguluje\nnależność na miejscu?) then ([tak])
+    :G2. PU13 Rejestracja
+    płatności (punkt
+    rozszerzenia „Należności”);
+  else ([nie])
+  endif
+else ([nie])
+  |System|
+  :8. Prezentuje
+  podsumowanie zwrotu;
+endif
+|Pracownik|
+:9. Zatwierdza zwrot;
+|System|
+if (Wypożyczenie\nnadal trwa?) then ([tak])
+  :10. Zamyka wypożyczenie,
+  zapisuje zwrot, status,
+  opłatę i ewentualny
+  protokół (R5–R7);
+  if (Wszystkie należności\nuregulowane?) then ([tak]\nsukces)
+    stop
+  else ([nie]\nczęściowy sukces)
+    stop
+  endif
+else ([nie])
+  :J2. Nie zapisuje zmian,
+  prezentuje komunikat;
+  -> niepowodzenie;
+  stop
+endif
+@enduml

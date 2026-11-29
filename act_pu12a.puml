@@ -1,0 +1,63 @@
+@startuml act_pu12a
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+  TitleFontSize 13
+}
+
+|Pracownik|
+start
+repeat
+  :1. Podaje numer
+  zwracanego egzemplarza;
+  |System|
+  :Wyszukuje wypożyczenie
+  egzemplarza;
+backward :I1. Prezentuje
+komunikat;
+repeat while (Egzemplarz ma trwające\nwypożyczenie?) is ([nie]) not ([tak])
+:2. Prezentuje dane
+wypożyczenia;
+:3. Przyjmuje bieżącą datę
+jako datę oddania (R1);
+if (Data oddania późniejsza\nniż termin zwrotu?) then ([tak])
+  :B2. Oblicza opłatę
+  za opóźnienie (R4);
+else ([nie])
+endif
+if (Przy wydaniu utrwalono\nwykaz elementów? (R2)) then ([tak])
+  :4. Prosi o liczbę
+  sztuk elementów;
+  repeat
+    |Pracownik|
+    :5. Podaje liczbę
+    sztuk elementów;
+    |System|
+    :6. Sprawdza
+    liczby (R3);
+  backward :D2. Wskazuje
+  błędne pola;
+  repeat while (Liczby poprawne?) is ([nie]) not ([tak])
+  if (Liczby równe liczbom\nprzy wydaniu?) then ([nie])
+    :C2. Prezentuje braki
+    i nadmiary;
+  else ([tak])
+  endif
+else ([nie])
+  :E2. Prezentuje komunikat
+  o braku wykazu;
+endif
+(A)
+detach
+@enduml

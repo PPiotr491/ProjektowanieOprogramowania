@@ -1,0 +1,102 @@
+@startuml uc_diagram
+left to right direction
+skinparam dpi 200
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 18
+skinparam ranksep 110
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+  BackgroundColor #FFFFFF
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  FontSize 11
+}
+skinparam actor {
+  BorderColor #333333
+  BackgroundColor #FFFFFF
+}
+
+actor "Gość" as Gosc
+actor "Klient" as Klient
+actor "Zegar systemowy" as Zegar <<aktor czasowy>>
+actor "Pracownik" as Prac
+
+rectangle "System wypożyczalni gier" {
+  usecase "PU02 Rejestracja konta klienta" as PU02
+  usecase "PU01 Przeglądanie katalogu gier" as PU01
+  usecase "PU04 Przeglądanie własnego konta" as PU04
+  usecase "PU05 Rezerwacja gry" as PU05
+  usecase "PU03 Logowanie" as PU03
+  usecase "PU06 Wygaśnięcie rezerwacji" as PU06
+  usecase "PU07 Zarządzanie grą w katalogu" as PU07
+  usecase "PU08 Zarządzanie egzemplarzami" as PU08
+  usecase "PU09 Aktualizacja cennika" as PU09
+  usecase "PU10 Definiowanie wykazu elementów" as PU10
+  usecase "PU14 Przeglądanie zaległych zwrotów" as PU14
+  usecase "PU15 Przeglądanie protokołów" as PU15
+  usecase "PU16 Zestawienie wypożyczeń" as PU16
+  usecase PU11 as "PU11 Wydanie egzemplarza
+--
+extension points
+Należności"
+  usecase "PU13 Rejestracja płatności" as PU13
+  usecase PU12 as "PU12 Przyjęcie zwrotu egzemplarza
+--
+extension points
+Należności"
+}
+
+Gosc -- PU02
+Gosc -- PU01
+Klient -- PU01
+Klient -- PU04
+Klient -- PU05
+Klient -- PU03
+Zegar -- PU06
+
+PU03 -- Prac
+PU07 -- Prac
+PU08 -- Prac
+PU09 -- Prac
+PU10 -- Prac
+PU14 -- Prac
+PU15 -- Prac
+PU16 -- Prac
+PU11 -- Prac
+PU13 -- Prac
+PU12 -- Prac
+
+PU06 -[hidden]right- PU02
+PU02 -[hidden]right- PU01
+PU01 -[hidden]right- PU05
+PU05 -[hidden]right- PU04
+PU04 -[hidden]right- PU03
+PU03 -[hidden]right- PU07
+PU07 -[hidden]right- PU08
+PU08 -[hidden]right- PU11
+PU12 -[hidden]right- PU09
+PU09 -[hidden]right- PU10
+PU10 -[hidden]right- PU14
+PU14 -[hidden]right- PU15
+PU15 -[hidden]right- PU16
+
+PU11 <. PU13 : <<extend>>
+PU13 .> PU12 : <<extend>>
+
+note left of PU13
+  Warunek obu rozszerzeń:
+  {klient reguluje należność
+  na miejscu}
+  Punkt rozszerzenia: Należności
+end note
+@enduml

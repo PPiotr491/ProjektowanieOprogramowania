@@ -1,0 +1,79 @@
+@startuml act_pu07
+skinparam dpi 200
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #333333
+}
+skinparam swimlane {
+  BorderColor #333333
+  TitleFontStyle bold
+  TitleFontSize 13
+}
+
+|Pracownik|
+|System|
+start
+(L)
+:1. Prezentuje listę gier;
+|Pracownik|
+:2. / B1. / C1. Wybiera
+operację: dodanie,
+zmiana albo usunięcie gry;
+|System|
+switch (Wybrana operacja?)
+case ( [usunięcie] )
+  (U)
+  detach
+case ( [dodanie] )
+  :3. Prosi
+  o dane gry;
+case ( [zmiana] )
+  :B2. Prezentuje
+  bieżące dane gry;
+endswitch
+repeat
+  |Pracownik|
+  :4. / B3. Podaje dane
+  gry i zatwierdza je;
+  |System|
+  :5. Sprawdza dane
+  gry (R1–R4);
+backward :D2. Wskazuje
+błędne pola;
+repeat while (Dane poprawne?) is ([nie]) not ([tak])
+:6. Zapisuje grę (nowa stawka
+– R5), prezentuje listę
+z komunikatem;
+stop
+
+|System|
+(U)
+if (Gra ma przypisane\negzemplarze? (R6)) then ([tak])
+  :F1. Prezentuje
+  komunikat;
+  (L)
+  detach
+else ([nie])
+  :C2. Prosi
+  o potwierdzenie;
+endif
+|Pracownik|
+if (Potwierdza\nusunięcie?) then ([nie])
+  :E1. Rezygnuje
+  z usunięcia;
+  (L)
+  detach
+else ([tak])
+  |System|
+  :C4. Usuwa grę z katalogu,
+  prezentuje listę
+  z komunikatem;
+endif
+stop
+@enduml
